@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اكتملت المهمة بنجاح</title>
+    <!-- استيراد مكتبة Tailwind CSS للتنسيق العصري والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خط Tajawal العربي الأنيق من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تطبيق خط Tajawal كخط أساسي للصفحة */
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* تحريك الدائرة المحيطة بعلامة الصح */
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            stroke: #10b981; /* لون أخضر زمردي مريح */
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        /* حاوية الأيقونة مع تأثير النبض الخفيف وتعبئة الخلفية */
+        .checkmark-wrapper {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke: #10b981;
+            stroke-miterlimit: 10;
+            margin: 0 auto;
+            box-shadow: inset 0px 0px 0px #10b981;
+            animation: fill 0.4s ease-in-out 0.4s forwards, scalePulse 0.4s ease-in-out 0.9s both;
+        }
+
+        /* تحريك رسم علامة الصح داخل الدائرة */
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: stroke 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+        }
+
+        /* حركة رسم الخطوط (SVG Stroke) */
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* حركة النبض الخفيفة بعد اكتمال الرسم */
+        @keyframes scalePulse {
+            0%, 100% {
+                transform: none;
+            }
+            50% {
+                transform: scale3d(1.08, 1.08, 1);
+            }
+        }
+
+        /* تعبئة خلفية الدائرة بلون أخضر فاتح جداً */
+        @keyframes fill {
+            100% {
+                box-shadow: inset 0px 0px 0px 60px rgba(16, 185, 129, 0.1);
+            }
+        }
+
+        /* حركة ظهور النصوص بانسيابية */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeUpAnim 0.6s ease-out 0.7s forwards;
+        }
+
+        .fade-up-delay {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeUpAnim 0.6s ease-out 0.9s forwards;
+        }
+
+        @keyframes fadeUpAnim {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900">
+
+
+
+    <!-- المحتوى الرئيسي في منتصف الشاشة -->
+    <main class="flex-1 flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8 sm:p-10 text-center relative overflow-hidden">
+            
+            <!-- لمسة جمالية خلفية خفيفة -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-emerald-50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-teal-50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
+
+            <!-- حاوية أيقونة الصح المتحركة -->
+            <div id="animationContainer" class="relative z-10 mb-7 flex justify-center">
+                <div class="relative">
+                    <!-- هالة نبض خفيفة في الخلفية -->
+                    <div class="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping" style="animation-duration: 2.5s;"></div>
+                    
+                    <svg class="checkmark-wrapper relative z-10 bg-white rounded-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="fade-up relative z-10 text-2xl sm:text-3xl font-extrabold text-slate-800 mb-3 tracking-tight">
+                اكتملت المهمة بنجاح
+            </h1>
+
+            <!-- النص الفرعي التوضيحي -->
+            <p class="fade-up-delay relative z-10 text-slate-500 text-base sm:text-lg leading-relaxed max-w-xs mx-auto">
+                اضغط زر الرجوع في الأعلى للعودة للقائمة الرئيسية
+            </p>
+
+            <!-- شريط حالة أنيق أسفل البطاقة -->
+            <div class="fade-up-delay relative z-10 mt-8 pt-6 border-t border-slate-100 flex items-center justify-center gap-2 text-xs sm:text-sm text-emerald-700 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+				 <span>تم تأكيد العملية وكسبت مبلغ 5 جنية</span>
+               
+            </div>
+        </div>
+    </main>
+
+    <!-- إشعار منبثق (Toast Notification) بدلاً من alert() عند الضغط على زر الرجوع -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 text-sm sm:text-base">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span>جارٍ الانتقال إلى القائمة الرئيسية...</span>
+        </div>
+    </div>
+
+    <!-- تذييل بسيط -->
+    <footer class="w-full text-center py-4 text-xs text-slate-400">
+        جميع الحقوق محفوظة &copy; 2026
+    </footer>
+
+    <script>
+        /**
+         * دالة للتعامل مع الضغط على زر الرجوع في الأعلى
+         * تعرض إشعاراً لطيفاً للمستخدم وتحاكي عملية العودة للقائمة الرئيسية
+         */
+        let toastTimeout;
+        function handleBackAction() {
+            const toast = document.getElementById('toastNotification');
+            
+            // إظهار الإشعار
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // إخفاء الإشعار تلقائياً بعد 3 ثوانٍ
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+
+            // ملاحظة للمطور: يمكنك تفعيل السطر التالي لربطه بصفحتك الرئيسية الفعلية:
+            // window.location.href = 'index.html';
+        }
+
+        /**
+         * دالة لإعادة تشغيل حركة أيقونة الصح والنصوص عند الرغبة في معاينتها مرة أخرى
+         */
+        function replayAnimation() {
+            const container = document.getElementById('animationContainer');
+            const htmlContent = container.innerHTML;
+            container.innerHTML = '';
+            
+            // إعادة الحقن بعد لحظة قصيرة لإعادة تشغيل CSS Keyframes
+            requestAnimationFrame(() => {
+                container.innerHTML = htmlContent;
+            });
+        }
+    </script>
+</body>
+</html>
