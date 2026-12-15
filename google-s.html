@@ -309,17 +309,9 @@
 </div>
 
 <script>
-    // ضع هنا رابط الصفحة الأخرى التي تريد تحويل المستخدم إليها بعد العودة
-    const NEXT_PAGE_URL = "https://winsd-cash.github.io/ads/";
-    const CLICK_FLAG_KEY = "bnoky_task_link_clicked";
+   
 
-    function redirectIfReturned() {
-        if (sessionStorage.getItem(CLICK_FLAG_KEY) === "1") {
-            sessionStorage.removeItem(CLICK_FLAG_KEY);
-            window.location.replace(NEXT_PAGE_URL);
-        }
-    }
-
+   
     function openModal(src) {
         document.getElementById('modalImg').src = src;
         document.getElementById('imgModal').style.display = 'flex';
@@ -327,7 +319,7 @@
 
     function startTask(e) {
         const url = document.getElementById('taskLink').href;
-        sessionStorage.setItem(CLICK_FLAG_KEY, "1");
+        
 
         // في حال وجود واجهة ربط مع أندرويد (JavascriptInterface)
         if (window.Android && typeof window.Android.openExternalUrl === 'function') {
@@ -336,16 +328,6 @@
         }
     }
 
-    // يعمل عند العودة من تبويب آخر أو من المتصفح الخارجي في WebView والمتصفح
-    document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "visible") {
-            redirectIfReturned();
-        }
-    });
-
-    // يعمل عند استرجاع الصفحة من ذاكرة المتصفح (bfcache) أو عند التحميل
-    window.addEventListener("pageshow", redirectIfReturned);
-    window.addEventListener("DOMContentLoaded", redirectIfReturned);
 </script>
 
 </body>
